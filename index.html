@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bike Quiz Challenge</title>
+  <meta name="description" content="Test your knowledge about bikes! A 10-question quiz on bicycles and motorcycles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Decorative wheel -->
+  <svg class="wheel-deco" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+    <circle cx="200" cy="200" r="190" />
+    <circle cx="200" cy="200" r="170" />
+    <circle cx="200" cy="200" r="22" />
+    <g>
+      <line x1="200" y1="22" x2="200" y2="178" />
+      <line x1="200" y1="222" x2="200" y2="378" />
+      <line x1="22" y1="200" x2="178" y2="200" />
+      <line x1="222" y1="200" x2="378" y2="200" />
+      <line x1="74" y1="74" x2="184" y2="184" />
+      <line x1="216" y1="216" x2="326" y2="326" />
+      <line x1="326" y1="74" x2="216" y2="184" />
+      <line x1="184" y1="216" x2="74" y2="326" />
+    </g>
+  </svg>
+
+  <main class="app">
+
+    <!-- START SCREEN -->
+    <section id="start-screen" class="screen" aria-labelledby="game-title">
+      <header class="hero">
+        <h1 id="game-title" class="title">
+          <span>Bike Quiz</span>
+          <span>Challenge</span>
+        </h1>
+        <div class="title-bar" aria-hidden="true"></div>
+        <p class="subtitle">Test your knowledge about bikes!</p>
+      </header>
+
+      <div class="card">
+        <div class="field">
+          <label for="player-name">Your name</label>
+          <input id="player-name" type="text" maxlength="20" autocomplete="given-name" placeholder="Enter your name">
+        </div>
+
+        <div class="field">
+          <span id="level-label" class="label">Choose a difficulty</span>
+          <div class="levels" role="radiogroup" aria-labelledby="level-label">
+            <button type="button" class="level" role="radio" aria-checked="false" data-level="easy">
+              <strong>Easy</strong>
+              <small>Bike basics</small>
+            </button>
+            <button type="button" class="level" role="radio" aria-checked="false" data-level="medium">
+              <strong>Medium</strong>
+              <small>Engines &amp; specs</small>
+            </button>
+            <button type="button" class="level" role="radio" aria-checked="false" data-level="hard">
+              <strong>Hard</strong>
+              <small>Racing &amp; tech</small>
+            </button>
+          </div>
+        </div>
+
+        <button id="start-btn" class="btn btn-primary" type="button" disabled>Start Quiz</button>
+        <p id="start-hint" class="hint" aria-live="polite">Enter your name and pick a difficulty to start.</p>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" class="screen" aria-label="Quiz" hidden>
+      <div class="hud">
+        <div class="hud-row">
+          <span id="question-count" class="hud-count">Question 1/10</span>
+          <span id="level-chip" class="chip">Easy</span>
+          <span class="hud-score">Score <strong id="score-live">0</strong></span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="card quiz-card">
+        <div class="question-row">
+          <div id="timer" class="timer" role="timer" aria-label="Time left">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="timer-track" cx="50" cy="50" r="44" />
+              <circle id="timer-ring" class="timer-ring" cx="50" cy="50" r="44" />
+            </svg>
+            <span id="timer-text" class="timer-text">10</span>
+          </div>
+          <h2 id="question-text" class="question"></h2>
+        </div>
+
+        <div id="options" class="options"></div>
+
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+
+        <button id="next-btn" class="btn btn-primary" type="button" hidden>Next Question</button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="result-screen" class="screen" aria-labelledby="result-title" hidden>
+      <header class="hero hero-small">
+        <h2 id="result-title" class="title title-small">
+          <span>Finish line</span>
+        </h2>
+        <div class="title-bar" aria-hidden="true"></div>
+        <p id="result-player" class="subtitle"></p>
+      </header>
+
+      <div class="card result-card">
+        <p id="result-level" class="result-level"></p>
+
+        <div class="result-score">
+          <span id="result-score">0</span><span class="result-out">/10</span>
+        </div>
+        <p id="result-percent" class="result-percent"></p>
+
+        <dl class="stats">
+          <div class="stat stat-good">
+            <dt>Correct</dt>
+            <dd id="stat-correct">0</dd>
+          </div>
+          <div class="stat stat-bad">
+            <dt>Incorrect</dt>
+            <dd id="stat-incorrect">0</dd>
+          </div>
+          <div class="stat stat-skip">
+            <dt>Unanswered</dt>
+            <dd id="stat-unanswered">0</dd>
+          </div>
+        </dl>
+
+        <p id="result-message" class="result-message"></p>
+
+        <div class="result-actions">
+          <button id="again-btn" class="btn btn-primary" type="button">Play Again</button>
+          <button id="home-btn" class="btn btn-ghost" type="button">Back to Home</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
